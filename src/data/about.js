@@ -2,7 +2,7 @@
 // Edit the fields below. This is the only file you need to touch for your bio.
 
 export const ABOUT = {
-  name: "laura leinweber",
+  name: "leinlaura",
   tagline: "ai software engineer",
 
   // Full bio — separate paragraphs with a blank line (\n\n).
