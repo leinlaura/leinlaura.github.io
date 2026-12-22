@@ -171,10 +171,13 @@ function stateKey(g){
 const gapOffset=(g,p)=>p?Math.abs(g.bird.y-(p.top+PIPE_GAP/2)):0;
 
 let MODE='human',eps=1.0,episode=0,trainScores=[],best=0;
-const status=document.getElementById('status'),hint=document.getElementById('hint');
+const status=document.getElementById('status'),hint=document.getElementById('hint'),
+      panel=document.querySelector('.panel');
 const btns={human:'b-play',train:'b-train',watch:'b-watch'};
 function setMode(m){MODE=m;for(const k in btns)document.getElementById(btns[k]).classList.toggle('on',k===m);
-  hint.style.display=m==='human'?'block':'none';vis=newGame();visPause=0;}
+  hint.style.display=m==='human'?'block':'none';
+  panel.style.display=m==='human'?'none':'';
+  vis=newGame();visPause=0;}
 document.getElementById('b-play').onclick=()=>setMode('human');
 document.getElementById('b-train').onclick=()=>setMode('train');
 document.getElementById('b-watch').onclick=()=>setMode('watch');
