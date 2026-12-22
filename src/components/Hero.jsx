@@ -4,7 +4,7 @@ function Cmd({ c, children }) {
   return (
     <div className={styles.block}>
       <div className={styles.cmd}>
-        <span className={styles.ps}>leinlaura@dev</span>
+        <span className={styles.ps}>laura@dev</span>
         <span className={styles.sep}>:~$</span> {c}
       </div>
       <div className={styles.out}>{children}</div>
