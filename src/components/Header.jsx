@@ -1,30 +1,29 @@
 import styles from './Header.module.css'
 
-export default function Header({ name, links, activeTab, onTabChange }) {
-  const tabs = [
-    { id: 'projects', label: 'Projects' },
-  ]
+const SECTIONS = [
+  { id: 'projects', label: 'projects' },
+  { id: 'harness',  label: 'h' },
+  { id: 'lab',      label: 'lab' },
+]
 
+export default function Header({ name, links }) {
   return (
     <header className={styles.header}>
-      <div className={styles.name}>{name}</div>
+      <a className={styles.name} href="#top">
+        <span className={styles.ps}>~</span>/{name.replace(' ', '.')}
+        <span className="cursor" aria-hidden="true" />
+      </a>
 
       <nav className={styles.nav}>
-        {tabs.map(t => (
-          <button
-            key={t.id}
-            className={`${styles.tab} ${activeTab === t.id ? styles.active : ''}`}
-            onClick={() => onTabChange(t.id)}
-          >
-            {t.label}
-          </button>
+        {SECTIONS.map(s => (
+          <a key={s.id} href={`#${s.id}`} className={styles.tab}>[ {s.label} ]</a>
         ))}
       </nav>
 
       <div className={styles.links}>
         {links.map(l => (
-          <a key={l.label} href={l.href} target="_blank" rel="noopener">
-            {l.label}
+          <a key={l.label} href={l.href} target="_blank" rel="noopener noreferrer">
+            {l.label}↗
           </a>
         ))}
       </div>

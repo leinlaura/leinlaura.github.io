@@ -1,0 +1,53 @@
+.page {
+  height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+.topBar {
+  display: flex;
+  align-items: center;
+  gap: 24px;
+  padding: 0 var(--px);
+  height: 48px;
+  border-bottom: 1px solid var(--line);
+  flex-shrink: 0;
+}
+
+.back {
+  font-size: 0.75rem;
+  color: var(--dim);
+  background: none;
+  border: none;
+  padding: 0;
+}
+.back:hover { color: var(--accent); }
+
+.title {
+  font-size: 0.75rem;
+  color: var(--faint);
+  flex: 1;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.link {
+  font-size: 0.75rem;
+  color: var(--dim);
+  white-space: nowrap;
+}
+.link:hover { color: var(--accent); }
+
+.frame {
+  flex: 1;
+  width: 100%;
+  border: none;
+  background: var(--bg);
+}
+
+.notFound {
+  padding: 48px var(--px);
+  color: var(--dim);
+}
+.notFound p { margin-top: 16px; }

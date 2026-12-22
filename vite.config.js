@@ -8,6 +8,4 @@ export default defineConfig({
     { enforce: 'pre', ...mdx({ remarkPlugins: [remarkGfm] }) },
     react(),
   ],
-  server:  { historyApiFallback: true },
-  preview: { historyApiFallback: true },
 })

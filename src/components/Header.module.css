@@ -2,74 +2,62 @@
   position: sticky;
   top: 0;
   z-index: 100;
-  background: var(--ink);
-  border-bottom: 1px solid #1A1A1A;
+  background: var(--bg);
+  border-bottom: 1px solid var(--line);
   display: flex;
   align-items: stretch;
-  height: 72px;
+  height: 52px;
 }
 
 .name {
   display: flex;
   align-items: center;
   padding: 0 var(--px);
-  font-size: 0.6875rem;
+  font-size: 0.8125rem;
   font-weight: 700;
-  letter-spacing: 0.12em;
-  text-transform: uppercase;
-  border-right: 1px solid #1A1A1A;
-  white-space: nowrap;
   color: var(--text);
+  border-right: 1px solid var(--line);
+  white-space: nowrap;
 }
+.name:hover { color: var(--accent); }
+
+.ps { color: var(--accent); }
 
 .nav {
   display: flex;
   align-items: stretch;
   flex: 1;
   padding: 0 12px;
+  overflow-x: auto;
 }
 
 .tab {
   display: flex;
   align-items: center;
-  padding: 0 20px;
-  font-size: 0.875rem;
-  font-weight: 400;
+  padding: 0 14px;
+  font-size: 0.75rem;
   color: var(--dim);
-  background: transparent;
-  border: none;
-  position: relative;
-  transition: color 0.12s;
   white-space: nowrap;
-  letter-spacing: 0.01em;
+  transition: color 0.12s;
 }
-.tab:hover { color: var(--text); }
-.tab.active { color: var(--text); }
-.tab.active::after {
-  content: '';
-  position: absolute;
-  bottom: 0; left: 0; right: 0;
-  height: 2px;
-  background: var(--amber);
-}
+.tab:hover { color: var(--accent); }
 
 .links {
   display: flex;
   align-items: stretch;
-  border-left: 1px solid #1A1A1A;
+  border-left: 1px solid var(--line);
 }
 .links a {
   display: flex;
   align-items: center;
-  padding: 0 20px;
-  font-size: 0.75rem;
-  font-weight: 700;
-  letter-spacing: 0.1em;
-  text-transform: uppercase;
+  padding: 0 16px;
+  font-size: 0.6875rem;
   color: var(--dim);
-  border-right: 1px solid #1A1A1A;
+  border-right: 1px solid var(--line);
   transition: color 0.12s;
+  white-space: nowrap;
 }
-.links a:hover { color: var(--amber); }
+.links a:last-child { border-right: none; }
+.links a:hover { color: var(--accent); }
 
 @media (max-width: 700px) { .links { display: none; } }

@@ -2,29 +2,30 @@
 // Edit the fields below. This is the only file you need to touch for your bio.
 
 export const ABOUT = {
-  name: "Laura Leinweber",
-  tagline: "AI Software Engineer",
+  name: "laura leinweber",
+  tagline: "ai software engineer",
 
   // Full bio — separate paragraphs with a blank line (\n\n).
-  bio: `Hi, my name is Laura. I work in financial software — building the systems that sit beneath markets, move money, and keep the numbers honest. I'm drawn to the parts of the economy that most people never see: the infrastructure, the plumbing, the logic holding it all together.
+  bio: `I'm Laura. I write software in financial services, on the systems underneath markets that move money and keep the books straight.
 
-Outside of finance, I spend a lot of time thinking about other kinds of systems. How cities move people. How public services scale or fail. How grids carry electricity. The projects here reflect that curiosity — work at the intersection of data, infrastructure, and the world we actually live in and how AI can give an insight into all of these.
+My own projects mostly sit in two places. The first is local AI: how to host and run models on your own hardware, and what small self-owned tools can do. The h harness below came out of that. The second is public services and city planning: how cities move people, and how well they serve them.
 
-I also have a soft spot for language: how it works, how it changes, how it shapes the way we think. This site is a place to share what I'm building and what I'm thinking about.`,
+Language is a long-running passion: bilingualism, code-switching, and what machine learning can tell us about both.`,
 
-  // Shown as dot-leader rows in the hero. Delete or leave empty to hide.
+  // Shown as key : value rows in the hero. Delete or leave empty to hide.
   stats: [
-    { label: "Based in",  value: "Glasgow, Scotland, UK" },
-    { label: "AI/ML Tech Stack", value: "Python, LangGraph/LangChain. Google ADK, MCP, A2A servers, AWS" },
-    { label: "Data Tools", value: "dbt, Apache Airflow, Databricks"},
-    { label: "Industries of Interest",     value: "Transit, Renewable Energy, Finance, Public Services" },
-    // { label: "Hello hello", value: "fesdf"}
+    { label: "loc",       value: "edinburgh, uk" },
+    { label: "work",      value: "ai engineering, software engineering, financial services" },
+    { label: "stack",     value: "python · rust · c++ · google adk · mcp · aws · azure" },
+    { label: "data",      value: "dbt · airflow · databricks" },
+    { label: "local ai",  value: "llama.cpp · self-hosted inference + agents" },
+    { label: "interests", value: "local ai · public services · city planning · linguistics" },
   ],
 
   links: [
-    { label: "GitHub",   href: "https://github.com/leinlaura" },
-    { label: "LinkedIn", href: "https://www.linkedin.com/in/laura-leinweber-060601" },
-    { label: "Email",    href: "mailto:laura.m.leinweber@gmail.com" },
-    // { label: "CV",       href: "/cv.pdf" },
+    { label: "github",   href: "https://github.com/leinlaura" },
+    { label: "linkedin", href: "https://www.linkedin.com/in/laura-leinweber-060601" },
+    { label: "email",    href: "mailto:laura.m.leinweber@gmail.com" },
+    // { label: "cv",       href: "/cv.pdf" },
   ],
 };

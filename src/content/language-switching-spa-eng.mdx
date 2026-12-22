@@ -2,15 +2,17 @@
 
 Growing up, I switched between German and Russian constantly, with my parents, between rooms, sometimes mid-sentence. It felt completely natural. As an adult, I became more curious about my parents' immigration story and the broader question of how language and identity travel across borders together. That curiosity sent me down a rabbit hole into multilingualism research: specifically, what actually *triggers* a switch? Is it the topic? The person you're talking to? A word that simply doesn't exist in the other language?
 
-I came across the [Miami Bangor Corpus](http://bangortalk.org.uk/speakers.php?c=miami), a collection of naturalistic bilingual conversations recorded in Miami. I focused on the Miami subset, Spanish-English speakers, partly because Spanish-English code-switching is one of the most studied contact varieties in the world, and partly because the dataset is genuinely accessible and well-annotated. It made for a good anchor to ask a question I'd been sitting with for years.
+I came across the [Bangor Miami corpus](http://bangortalk.org.uk/speakers.php?c=miami), a collection of naturalistic bilingual conversations recorded in Miami, released under GPL-3.0 via TalkBank. I focused on the Miami subset, Spanish-English speakers, partly because Spanish-English code-switching is one of the most studied contact varieties in the world, and partly because the dataset is genuinely accessible and well-annotated. It made for a good anchor to ask a question I'd been sitting with for years.
 
 ## Interactive Corpus Explorer
 
 <iframe
   src="/code-switching-visualisation.html"
   style={{ width: "100%", height: "620px", border: 'none' }}
-  title="Miami Corpus — Code-Switch Viewer"
+  title="Bangor Miami Corpus — Code-Switch Viewer"
 />
+
+*Data: [Bangor Miami corpus](http://bangortalk.org.uk/speakers.php?c=miami), TalkBank — GPL-3.0.*
 
 ## Overview
 
@@ -22,7 +24,7 @@ I used Python to process the corpus transcripts, extracting turn-level features:
 
 ### The corpus
 
-The [Miami Bangor Corpus](http://bangortalk.org.uk/speakers.php?c=miami) contains 56 naturalistic conversations recorded in Miami with Spanish-English bilinguals — around 52,000 utterances and 212,000 tokens across four speaker families (Herring, Maria, Sastre, Zeledon). Crucially, the corpus annotates language choice at multiple levels of granularity. Whole utterances can be flagged as Spanish-headed (`[- spa]`), individual tokens within an utterance can be tagged with their language (`@s:spa`, `@s:eng`), and morphologically hybrid words — like *printear* (English *print* + Spanish -ear infinitive) or *faxeando* (English *fax* + Spanish gerund) — get their own compound tags. Every utterance also has an auto-generated part-of-speech gloss tier, giving token-level morphosyntactic features.
+The [Bangor Miami corpus](http://bangortalk.org.uk/speakers.php?c=miami) contains 56 naturalistic conversations recorded in Miami with Spanish-English bilinguals — around 52,000 utterances and 212,000 tokens across four speaker families (Herring, Maria, Sastre, Zeledon). Crucially, the corpus annotates language choice at multiple levels of granularity. Whole utterances can be flagged as Spanish-headed (`[- spa]`), individual tokens within an utterance can be tagged with their language (`@s:spa`, `@s:eng`), and morphologically hybrid words — like *printear* (English *print* + Spanish -ear infinitive) or *faxeando* (English *fax* + Spanish gerund) — get their own compound tags. Every utterance also has an auto-generated part-of-speech gloss tier, giving token-level morphosyntactic features.
 
 One thing that stands out immediately: switching is not evenly distributed. Some conversations are almost entirely English; others flip languages on nearly every other turn. Zeledon8 and Sastre3, for instance, are Spanish-headed on around 37–40% of turns. This inter-speaker variability turned out to be important for modelling — it's not just *what* you're talking about that predicts a switch, it's *who* you are.
 

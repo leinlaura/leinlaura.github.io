@@ -1,0 +1,112 @@
+.section { border-bottom: 1px solid var(--line); }
+
+.dir {
+  display: flex;
+  align-items: baseline;
+  gap: 12px;
+  padding: 14px var(--px);
+  border-bottom: 1px solid var(--line);
+  font-size: 0.8125rem;
+  font-weight: 700;
+  color: var(--text);
+}
+.ps { color: var(--accent); font-weight: 400; }
+.leader {
+  flex: 1;
+  border-bottom: 1px dashed var(--line);
+  align-self: flex-end;
+  margin-bottom: 5px;
+}
+.src { font-size: 0.6875rem; color: var(--dim); font-weight: 400; }
+.src:hover { color: var(--accent); }
+
+.body {
+  display: grid;
+  grid-template-columns: 2fr 3fr;
+  gap: 48px;
+  padding: 30px var(--px) 44px;
+  align-items: start;
+}
+
+.title {
+  font-size: 1.125rem;
+  font-weight: 700;
+  color: var(--text);
+  margin-bottom: 16px;
+}
+.p {
+  font-size: 0.8125rem;
+  line-height: 1.75;
+  color: var(--dim);
+  margin-bottom: 0.9em;
+}
+.p code {
+  color: var(--accent);
+  font-size: 0.875em;
+}
+
+/* ── canned terminal ──────────────────────────────────────────────────── */
+.term {
+  border: 1px solid var(--line);
+  background: var(--panel);
+}
+.termBar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 8px 14px;
+  border-bottom: 1px solid var(--line);
+}
+.termTitle { font-size: 0.6875rem; color: var(--faint); }
+.controls { display: flex; gap: 4px; }
+.controls button {
+  background: none;
+  border: none;
+  font-family: inherit;
+  font-size: 0.6875rem;
+  color: var(--dim);
+  padding: 2px 4px;
+}
+.controls button:hover:not(:disabled) { color: var(--accent); }
+.controls button:disabled { color: var(--faint); cursor: default; }
+
+.termBody {
+  padding: 14px 16px 18px;
+  min-height: 300px;
+  max-height: 380px;
+  overflow-y: auto;
+  font-size: 0.75rem;
+  line-height: 1.65;
+}
+
+.l { white-space: pre-wrap; margin-bottom: 8px; }
+.idle { color: var(--faint); }
+.out  { color: var(--dim); }
+
+.pCmd { color: var(--accent); }
+.pIn  { color: var(--accent); }
+.in   { color: var(--text); }
+.pRes { color: var(--faint); }
+.res  { color: var(--text); }
+
+.tool {
+  background: #080808;
+  border: 1px solid var(--line);
+  border-left: 2px solid var(--accent);
+  padding: 8px 12px;
+  margin: 4px 0 10px;
+  white-space: pre-wrap;
+  color: #9DB8A8;
+  font-size: 0.75rem;
+}
+.toolTag {
+  display: block;
+  font-size: 0.625rem;
+  color: var(--faint);
+  margin-bottom: 4px;
+}
+
+@media (max-width: 900px) {
+  .body { grid-template-columns: 1fr; }
+}

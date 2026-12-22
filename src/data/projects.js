@@ -1,39 +1,39 @@
 // ─── YOUR PROJECTS ────────────────────────────────────────────────────────────
-// Up to 5 shown at a time. Fields:
+// Fields:
 //   title       — project name
 //   slug        — URL-safe identifier, e.g. "glasgow-transit" (no spaces)
-//   description — 1–3 sentences shown on the card
-//   domain      — problem area tags, e.g. ["Public Transit", "Urban Data"]
-//   tech        — tech stack tags, e.g. ["Python", "pandas"]
+//   description — one line, shown on the index row
+//   domain      — problem area tags, shown on the project page
+//   tech        — tech stack tags, shown on the index row
 //   link        — primary URL (GitHub, live demo, etc.)
 //   image       — optional: drop a file in public/ and reference it, e.g. "/my-project.png"
 
 export const PROJECTS = [
   {
     slug: "glasgow-transit-visualisation",
-    title: "Why is Glasgow's public transit so hard to navigate?",
+    title: "glasgow transit reachability",
     image: "/overview-departures-top-level.png",
-    description: `Glasgow is Scotland's largest city and boasts one of the oldest subway systems in the world, an extensive rail network, and, in theory, a quite extensive bus network too. So why is it so hard to navigate the city?`,
-    domain: ["Public Transit", "Urban Mobility", "Open Data"],
-    tech:   ["Python", "Fast API", "Data Visualisation"],
+    description: `Departures and 30-minute reachability across Glasgow's rail and subway network, mapped from GTFS feeds. The infrastructure is there; the legibility isn't.`,
+    domain: ["transit", "open data"],
+    tech:   ["fastapi", "gtfs", "maplibre"],
     link: "https://github.com/leinlaura/glasgow-transit-visualisation-and-reachability",
   },
   {
     slug: "language-switching-spa-eng",
-    title: "When do bilingual speakers switch between languages?",
+    title: "predicting code-switching",
     image: "/overview-spanish-english.png",
-    description: `A lot of bilingual speakers will know the scenario: You are speaking to your family, friends and you seem to just automatically switch between languages, even though you are fluent in both. What triggers code switching between languages?`,
-    domain: ["Linguistics", "Sociolinguistics"],
-    tech:   ["Python", "Machine Learning", "sklearn", "pytorch"],
-    link: ""
+    description: `When do bilingual speakers switch languages mid-conversation? Classifiers trained on 52k utterances from the Bangor Miami corpus.`,
+    domain: ["sociolinguistics", "talkbank"],
+    tech:   ["sklearn", "pandas"],
+    link: "https://github.com/leinlaura/insights-miami-language-switching"
   },
   {
     slug: "simd",
-    title: "What are the factors that contribute to deprivation in Scotland?",
+    title: "scottish index of multiple deprivation",
     image: "/deprivation-overview.png",
-    description: `Scotland has a long history of deprivation, with some areas experiencing high levels of poverty and social exclusion. What are the factors that contribute to deprivation in Scotland, and how can we address them?`,
-    domain: ["Social Deprivation", "Public Policy"],
-    tech:   ["Python", "Data Analysis", "Data Visualisation"],
-    link: "",
+    description: `Choropleth of all 6,976 SIMD-2020 data zones across 37 indicators. Quantile colouring, because deprivation data is skewed.`,
+    domain: ["mapping", "open data"],
+    tech:   ["fastapi", "react", "leaflet"],
+    link: "https://github.com/leinlaura/simd",
   },
 ]
