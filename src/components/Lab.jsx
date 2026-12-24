@@ -13,7 +13,7 @@ export default function Lab({ demos }) {
       <ul>
         {demos.map((d, i) => (
           <li key={d.slug}>
-            <Link className={styles.row} to={`/demo/${d.slug}`}>
+            <Link className={styles.row} to={d.href ?? `/demo/${d.slug}`}>
               <span className={styles.idx}>{String(i + 1).padStart(3, '0')}</span>
               <span className={styles.main}>
                 <span className={styles.title}>{d.title}</span>
