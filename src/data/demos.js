@@ -9,8 +9,16 @@
 //   desc  — one line for the index row
 //   tech  — tag list
 //   project — optional: slug of the related project write-up
+//   href  — optional: link to a site route instead of /demo/<slug>
 
 export const DEMOS = [
+  {
+    slug: "ai-today",
+    title: "today in ai — daily brief",
+    href: "/ai",
+    desc: "What AI engineers need to know today: hot topics from Hacker News and AI blogs, with the most-discussed links. Rebuilt every 3 hours.",
+    tech: ["python", "github actions"],
+  },
   {
     slug: "flappy-bird",
     title: "flappy bird — q-learning agent",
