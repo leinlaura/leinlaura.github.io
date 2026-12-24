@@ -57,7 +57,6 @@ FEEDS = [
     ("https://thegradient.pub/rss/", "the gradient", True),
     ("https://www.oneusefulthing.org/feed", "one useful thing", True),
     ("https://www.semianalysis.com/feed", "semianalysis", False),
-    ("https://lobste.rs/t/ai.rss", "lobsters", True),
     ("https://techcrunch.com/category/artificial-intelligence/feed/", "techcrunch", True),
     ("https://www.theverge.com/rss/ai-artificial-intelligence/index.xml", "the verge", True),
     ("https://www.technologyreview.com/topic/artificial-intelligence/feed", "mit tech review", True),
