@@ -1,3 +1,4 @@
+import { Link } from 'react-router-dom'
 import styles from './Header.module.css'
 
 const SECTIONS = [
@@ -18,6 +19,7 @@ export default function Header({ name, links }) {
         {SECTIONS.map(s => (
           <a key={s.id} href={`#${s.id}`} className={styles.tab}>[ {s.label} ]</a>
         ))}
+        <Link to="/ai" className={styles.tab}>[ ai today ]</Link>
       </nav>
 
       <div className={styles.links}>

@@ -1,0 +1,35 @@
+.page { min-height: 100vh; display: flex; flex-direction: column; }
+
+.topBar {
+  position: sticky; top: 0; z-index: 10; background: var(--bg);
+  display: flex; align-items: center; gap: 24px;
+  padding: 0 var(--px); height: 48px; border-bottom: 1px solid var(--line);
+}
+.back { font-size: 0.75rem; color: var(--dim); }
+.back:hover { color: var(--accent); }
+.crumb { font-size: 0.75rem; color: var(--faint); }
+
+.brief { flex: 1; width: 100%; max-width: 680px; margin: 0 auto; padding: 56px 24px 48px; }
+.date { font-size: 0.75rem; color: var(--accent); margin-bottom: 10px; }
+.brief h1 { font-size: clamp(2rem, 6vw, 2.75rem); line-height: 1.05; letter-spacing: -0.02em; }
+.sub { font-size: 0.8125rem; color: var(--dim); margin: 12px 0 40px; }
+
+.topics { list-style: none; }
+.topic { padding: 26px 0; border-top: 1px solid var(--line); }
+.topic h2 {
+  display: flex; align-items: baseline; justify-content: space-between; gap: 12px;
+  font-size: 0.75rem; font-weight: 400; color: var(--dim);
+  text-transform: uppercase; letter-spacing: 0.08em; margin-bottom: 14px;
+}
+.hot { color: var(--accent); font-size: 0.625rem; white-space: nowrap; }
+
+.links { display: flex; flex-direction: column; gap: 16px; }
+.t { display: block; font-weight: 700; font-size: 1rem; line-height: 1.45; color: #ececec; }
+.t:hover { color: var(--accent); }
+.t:visited { color: #8a8a8a; }
+.meta { display: block; font-size: 0.6875rem; color: #5a5a5a; margin-top: 3px; }
+.meta a:hover { color: var(--accent); }
+.quick { gap: 12px; }
+.quick .t { font-size: 0.875rem; font-weight: 400; }
+
+@media (max-width: 700px) { .brief { padding-top: 36px; } }
