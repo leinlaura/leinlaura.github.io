@@ -10,6 +10,7 @@ import Harness       from './components/Harness'
 import Lab           from './components/Lab'
 import ProjectDetail from './components/ProjectDetail'
 import DemoDetail    from './components/DemoDetail'
+import AiBrief       from './components/AiBrief'
 
 function MainLayout() {
   return (
@@ -30,6 +31,7 @@ export default function App() {
       <Route path="/"              element={<MainLayout />} />
       <Route path="/project/:slug" element={<ProjectDetail />} />
       <Route path="/demo/:slug"    element={<DemoDetail />} />
+      <Route path="/ai"            element={<AiBrief />} />
     </Routes>
   )
 }
