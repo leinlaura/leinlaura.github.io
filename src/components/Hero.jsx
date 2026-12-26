@@ -17,15 +17,17 @@ export default function Hero({ name, tagline, bio, stats }) {
 
   return (
     <section className={styles.hero} id="top">
-      <Cmd c="whoami">
-        <h1 className={styles.name}>{name}</h1>
-        <p className={styles.role}>{tagline}</p>
-      </Cmd>
-
       <div className={styles.split}>
-        <Cmd c="cat about.txt">
-          {paragraphs.map((p, i) => <p key={i}>{p.replace(/\n/g, ' ')}</p>)}
-        </Cmd>
+        <div>
+          <Cmd c="whoami">
+            <h1 className={styles.name}>{name}</h1>
+            <p className={styles.role}>{tagline}</p>
+          </Cmd>
+
+          <Cmd c="cat about.txt">
+            {paragraphs.map((p, i) => <p key={i}>{p.replace(/\n/g, ' ')}</p>)}
+          </Cmd>
+        </div>
 
         {stats?.length > 0 && (
           <Cmd c="cat manifest">

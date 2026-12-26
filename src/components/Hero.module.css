@@ -70,5 +70,5 @@
 .v { color: var(--text); line-height: 1.6; }
 
 @media (max-width: 800px) {
-  .split { grid-template-columns: 1fr; gap: 0; }
+  .split { grid-template-columns: 1fr; gap: 34px; }
 }
