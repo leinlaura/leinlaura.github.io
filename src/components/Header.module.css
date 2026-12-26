@@ -41,6 +41,17 @@
   transition: color 0.12s;
 }
 .tab:hover { color: var(--accent); }
+.tabActive { color: var(--accent); }
+
+.navSep {
+  width: 1px;
+  align-self: center;
+  height: 16px;
+  background: var(--line);
+  margin: 0 6px;
+  flex-shrink: 0;
+}
+.tabRoute { color: var(--text); }
 
 .links {
   display: flex;
@@ -60,4 +71,26 @@
 .links a:last-child { border-right: none; }
 .links a:hover { color: var(--accent); }
 
-@media (max-width: 700px) { .links { display: none; } }
+@media (max-width: 700px) {
+  .header {
+    height: auto;
+    flex-direction: column;
+  }
+  .name {
+    height: 44px;
+    border-right: none;
+    border-bottom: 1px solid var(--line);
+  }
+  .nav {
+    height: 40px;
+    padding: 0 var(--px);
+    gap: 2px;
+    justify-content: space-between;
+  }
+  .tab {
+    padding: 0 6px;
+    font-size: 0.6875rem;
+  }
+  .navSep { display: none; }
+  .links { display: none; }
+}

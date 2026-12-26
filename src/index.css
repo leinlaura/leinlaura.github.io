@@ -2,21 +2,23 @@
 
 :root {
   --px:      32px;
+  --header-h: 52px;
   --font:    "Space Mono", ui-monospace, "Courier New", monospace;
 
   /* flat terminal palette — one bg, hairline borders, one accent */
   --bg:      #0A0A0A;
   --panel:   #0F0F0F;
-  --line:    #1E1E1E;
-  --text:    #D6D6D6;
-  --dim:     #6E6E6E;
-  --faint:   #3C3C3C;
+  --line:    #222222;
+  --text:    #E0E0E0;
+  --dim:     #9A9A9A;
+  --faint:   #6E6E6E;
   --accent:  #5AF78E;
 }
 
 ::selection { background: var(--accent); color: var(--bg); }
 
 html { font-size: 16px; scroll-behavior: smooth; }
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
 
 body {
   background: var(--bg);
@@ -30,6 +32,30 @@ body {
 a   { color: inherit; text-decoration: none; }
 button { font-family: inherit; cursor: pointer; }
 ul  { list-style: none; }
+
+a:focus-visible,
+button:focus-visible {
+  outline: 1px solid var(--accent);
+  outline-offset: 2px;
+}
+
+.skip-link {
+  position: absolute;
+  left: -9999px;
+  top: 0;
+  z-index: 200;
+  padding: 10px 16px;
+  background: var(--accent);
+  color: var(--bg);
+  font-size: 0.75rem;
+  font-weight: 700;
+}
+.skip-link:focus {
+  left: 8px;
+  top: 8px;
+}
+
+section[id] { scroll-margin-top: var(--header-h); }
 
 ::-webkit-scrollbar { width: 10px; }
 ::-webkit-scrollbar-thumb { background: #222; }
@@ -50,10 +76,26 @@ ul  { list-style: none; }
 }
 
 .site-foot {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 12px 24px;
   padding: 18px var(--px);
   border-top: 1px solid var(--line);
   font-size: 0.6875rem;
   color: var(--faint);
 }
+.foot-links {
+  display: flex;
+  gap: 18px;
+  color: var(--dim);
+}
+.foot-links a:hover { color: var(--accent); }
 
-@media (max-width: 700px) { :root { --px: 18px; } }
+@media (max-width: 700px) {
+  :root {
+    --px: 18px;
+    --header-h: 88px;
+  }
+}

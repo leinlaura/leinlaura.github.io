@@ -70,6 +70,7 @@
 }
 .controls button:hover:not(:disabled) { color: var(--accent); }
 .controls button:disabled { color: var(--faint); cursor: default; }
+.controls .primaryBtn { color: var(--accent); }
 
 .termBody {
   padding: 14px 16px 18px;

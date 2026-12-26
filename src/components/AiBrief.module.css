@@ -27,7 +27,7 @@
 .t { display: block; font-weight: 700; font-size: 1rem; line-height: 1.45; color: #ececec; }
 .t:hover { color: var(--accent); }
 .t:visited { color: #8a8a8a; }
-.meta { display: block; font-size: 0.6875rem; color: #5a5a5a; margin-top: 3px; }
+.meta { display: block; font-size: 0.6875rem; color: #8A8A8A; margin-top: 3px; }
 .meta a:hover { color: var(--accent); }
 .quick { gap: 12px; }
 .quick .t { font-size: 0.875rem; font-weight: 400; }

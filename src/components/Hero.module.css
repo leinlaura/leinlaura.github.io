@@ -69,6 +69,13 @@
 .k::after { content: ' :'; }
 .v { color: var(--text); line-height: 1.6; }
 
+.inlineLinks a {
+  color: var(--accent);
+  transition: color 0.12s;
+}
+.inlineLinks a:hover { color: var(--text); }
+.dot { color: var(--faint); }
+
 @media (max-width: 800px) {
   .split { grid-template-columns: 1fr; gap: 34px; }
 }

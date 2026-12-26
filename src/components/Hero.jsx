@@ -12,7 +12,7 @@ function Cmd({ c, children }) {
   )
 }
 
-export default function Hero({ name, tagline, bio, stats }) {
+export default function Hero({ name, tagline, bio, stats, links }) {
   const paragraphs = bio.split(/\n\n+/)
 
   return (
@@ -29,16 +29,33 @@ export default function Hero({ name, tagline, bio, stats }) {
           </Cmd>
         </div>
 
-        {stats?.length > 0 && (
+        {(stats?.length > 0 || links?.length > 0) && (
           <Cmd c="cat manifest">
             <table className={styles.kv}>
               <tbody>
-                {stats.map(s => (
+                {(stats ?? []).map(s => (
                   <tr key={s.label}>
                     <td className={styles.k}>{s.label}</td>
                     <td className={styles.v}>{s.value}</td>
                   </tr>
                 ))}
+                {links?.length > 0 && (
+                  <tr className={styles.linksRow}>
+                    <td className={styles.k}>links</td>
+                    <td className={styles.v}>
+                      <span className={styles.inlineLinks}>
+                        {links.map((l, i) => (
+                          <span key={l.label}>
+                            {i > 0 && <span className={styles.dot} aria-hidden="true"> · </span>}
+                            <a href={l.href} target="_blank" rel="noopener noreferrer">
+                              {l.label}↗
+                            </a>
+                          </span>
+                        ))}
+                      </span>
+                    </td>
+                  </tr>
+                )}
               </tbody>
             </table>
           </Cmd>

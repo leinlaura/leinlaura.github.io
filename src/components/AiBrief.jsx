@@ -28,13 +28,15 @@ export default function AiBrief() {
 
   useEffect(() => {
     window.scrollTo({ top: 0, behavior: 'instant' })
+    document.title = 'today in ai — Laura Leinweber'
     fetch(`${import.meta.env.BASE_URL}ai-brief.json`, { cache: 'no-cache' })
       .then(r => (r.ok ? r.json() : Promise.reject()))
       .then(setBrief)
       .catch(() => setFailed(true))
   }, [])
 
-  const date = new Date().toLocaleDateString('en-GB', { weekday: 'long', day: 'numeric', month: 'long' }).toLowerCase()
+  const dateObj = brief?.generated ? new Date(brief.generated * 1000) : new Date()
+  const date = dateObj.toLocaleDateString('en-GB', { weekday: 'long', day: 'numeric', month: 'long' }).toLowerCase()
 
   return (
     <div className={styles.page}>

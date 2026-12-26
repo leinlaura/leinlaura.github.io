@@ -1,5 +1,5 @@
 import { useState, useEffect } from 'react'
-import { useParams, useNavigate } from 'react-router-dom'
+import { useParams, Link } from 'react-router-dom'
 import { PROJECTS } from '../data/projects'
 import ProjectGraphic from './ProjectGraphic'
 import styles from './ProjectDetail.module.css'
@@ -9,15 +9,22 @@ const contentModules = import.meta.glob('../content/*.mdx')
 
 export default function ProjectDetail() {
   const { slug }   = useParams()
-  const navigate   = useNavigate()
   const index      = PROJECTS.findIndex(p => p.slug === slug)
   const project    = PROJECTS[index]
+  const prev       = index > 0 ? PROJECTS[index - 1] : null
+  const next       = index >= 0 && index < PROJECTS.length - 1 ? PROJECTS[index + 1] : null
 
   const [Content, setContent] = useState(null)
   const [loading, setLoading] = useState(true)
 
   useEffect(() => {
+    document.title = project ? `${project.title} — Laura Leinweber` : 'project not found — Laura Leinweber'
+  }, [project])
+
+  useEffect(() => {
     window.scrollTo({ top: 0, behavior: 'instant' })
+    setContent(null)
+    setLoading(true)
     const key = `../content/${slug}.mdx`
     if (contentModules[key]) {
       contentModules[key]().then(mod => {
@@ -31,17 +38,17 @@ export default function ProjectDetail() {
 
   if (!project) {
     return (
-      <div className={styles.notFound}>
-        <button className={styles.back} onClick={() => navigate('/')}>‹ ~/projects</button>
+      <main className={styles.notFound}>
+        <Link className={styles.back} to="/#projects">‹ ~/projects</Link>
         <p>project not found.</p>
-      </div>
+      </main>
     )
   }
 
   return (
     <div className={styles.page}>
       <div className={styles.topBar}>
-        <button className={styles.back} onClick={() => navigate('/')}>‹ ~/projects</button>
+        <Link className={styles.back} to="/#projects">‹ ~/projects</Link>
         <span className={styles.crumb}>/{project.slug}</span>
         {project.link && (
           <a className={styles.link} href={project.link} target="_blank" rel="noopener noreferrer">
@@ -50,7 +57,7 @@ export default function ProjectDetail() {
         )}
       </div>
 
-      <div className={styles.content}>
+      <main className={styles.content}>
         <div className={styles.meta}>
           {(project.domain ?? []).map(t => (
             <span key={t} className={styles.tag}>{t}</span>
@@ -79,7 +86,20 @@ export default function ProjectDetail() {
               : <p className={styles.empty}>{'// no write-up yet — work in progress'}</p>
           }
         </div>
-      </div>
+
+        {(prev || next) && (
+          <nav className={styles.pager} aria-label="Project navigation">
+            {prev
+              ? <Link className={styles.pagerLink} to={`/project/${prev.slug}`}>← {prev.title}</Link>
+              : <span />}
+            {next && (
+              <Link className={`${styles.pagerLink} ${styles.pagerNext}`} to={`/project/${next.slug}`}>
+                {next.title} →
+              </Link>
+            )}
+          </nav>
+        )}
+      </main>
     </div>
   )
 }
