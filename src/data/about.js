@@ -6,11 +6,7 @@ export const ABOUT = {
   tagline: "ai software engineer",
 
   // Full bio — separate paragraphs with a blank line (\n\n).
-  bio: `I'm Laura. Most of what's here started as a question I couldn't put down.
-
-The projects sit in two places. The first is local AI: how to host and run models on your own hardware, and what small self-owned tools can do. The h harness below came out of that. The second is public services and city planning: how cities move people, and how well they serve them.
-
-Language is a long-running passion: bilingualism, code-switching, and what machine learning can tell us about both.`,
+  bio: `I'm a professional software developer based in Edinburgh, Scotland. This website features some of my work.`,
 
   // Shown as key : value rows in the hero. Delete or leave empty to hide.
   stats: [
