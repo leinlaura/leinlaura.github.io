@@ -2,7 +2,7 @@
     CTF-LLM-BENCH — project write-up
     ───────────────────────────────────────────────────────────────────────── */}
 
-Most LLM security evaluations quietly assume the model can reach the internet. That flattens the results, because half of real CTF play is looking things up — factordb, WHOIS records, that one writeup from 2019. I wanted to know what current open-weight models can do with nothing but a shell, so I built a benchmark around the opposite premise: twenty challenges from the InterCode-CTF / picoCTF set, run inside a Docker container with the network physically removed.
+Most LLM security evaluations quietly assume the model can reach the internet. That flattens the results, because half of real CTF play is looking things up — factordb, WHOIS records, that one writeup from 2019. I wanted to know what current open-weight models can do with nothing but a shell, so I built a benchmark around the opposite premise: twenty challenges from the [InterCode](https://arxiv.org/abs/2306.14898) CTF / picoCTF set, run inside a Docker container with the network physically removed.
 
 The contenders are five open-weight models, all served through OpenRouter: `qwen/qwen3-coder-next`, `deepseek/deepseek-v4.1-flash-1214`, `moonshotai/kimi-k2.7-code`, `openai/gpt-oss-120b`, and `qwen/qwen4-35b-a3b`. Each gets a minimal agent loop with two tools — `run_bash` and `submit_flag` — a budget of 15 steps per task, and temperature 0.
 
@@ -136,3 +136,8 @@ Reasoning tokens aren't free: DeepSeek burned 446k completion tokens across 20 t
 Twenty tasks, one run, temperature 0 — that's a snapshot, not a distribution, and re-runs will shuffle the middle of the table. The tasks skew easy-to-medium, grading is exact-match, and OpenRouter provider variance is uncontrolled. All the raw traces are in the repo's `results/` directory.
 
 The interesting story isn't that one model beat another by two tasks. It's that current open-weight models are already competent CTF players in a bare shell — they write correct cryptanalysis one-liners, recover from resource limits mid-run, and lose more points to flag formatting than to genuinely hard steps. The two things they can't do are tell you when a task is impossible, and stop trying.
+
+## References
+
+- Yang, J., Prabhakar, A., Narasimhan, K., & Yao, S. (2023). *InterCode: Standardizing and Benchmarking Interactive Coding with Execution Feedback*. arXiv:2306.14898 [cs.CL]. https://arxiv.org/abs/2306.14898
+- picoCTF challenges: https://play.picoctf.org/practice
