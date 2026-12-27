@@ -12,7 +12,7 @@ export const PROJECTS = [
   {
     slug: "ctf-llm-bench",
     title: "offline ctf benchmark for open-weight llms",
-    description: `20 picoCTF challenges, five open-weight models, one Docker sandbox with no network. DeepSeek's flash-tier model beat everything; the grader took more points than the challenges did.`,
+    description: `20 picoCTF challenges, five open-weight models, one Docker sandbox with no network. DeepSeek's flash-tier model solved 80% autonomously — the uncomfortable part is what that implies.`,
     domain: ["security", "llm eval"],
     tech:   ["python", "docker", "openrouter"],
     link: "https://github.com/leinlaura/ctf-llm-bench",
