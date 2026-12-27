@@ -1,4 +1,4 @@
-import { useState, useEffect } from 'react'
+import { useState, useEffect, useRef } from 'react'
 import { useParams, Link } from 'react-router-dom'
 import { PROJECTS } from '../data/projects'
 import ProjectGraphic from './ProjectGraphic'
@@ -16,6 +16,8 @@ export default function ProjectDetail() {
 
   const [Content, setContent] = useState(null)
   const [loading, setLoading] = useState(true)
+  const titleRef = useRef(null)
+  const prevSlugRef = useRef(slug)
 
   useEffect(() => {
     document.title = project ? `${project.title} — Laura Leinweber` : 'project not found — Laura Leinweber'
@@ -23,6 +25,10 @@ export default function ProjectDetail() {
 
   useEffect(() => {
     window.scrollTo({ top: 0, behavior: 'instant' })
+    if (prevSlugRef.current !== slug) {
+      prevSlugRef.current = slug
+      titleRef.current?.focus({ preventScroll: true })
+    }
     setContent(null)
     setLoading(true)
     const key = `../content/${slug}.mdx`
@@ -67,7 +73,7 @@ export default function ProjectDetail() {
           ))}
         </div>
 
-        <h1 className={styles.title}>{project.title}</h1>
+        <h1 ref={titleRef} tabIndex={-1} className={styles.title}>{project.title}</h1>
 
         <div className={styles.banner}>
           {project.image

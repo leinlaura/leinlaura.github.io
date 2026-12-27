@@ -55,6 +55,7 @@ button:focus-visible {
   top: 8px;
 }
 
+main[id],
 section[id] { scroll-margin-top: var(--header-h); }
 
 ::-webkit-scrollbar { width: 10px; }

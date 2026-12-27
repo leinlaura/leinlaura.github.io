@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react'
+import { useEffect, useState, useRef } from 'react'
 import { Link } from 'react-router-dom'
 import styles from './Header.module.css'
 
@@ -10,34 +10,44 @@ const SECTIONS = [
 
 export default function Header({ name, links }) {
   const [active, setActive] = useState('')
+  const headerRef = useRef(null)
 
   useEffect(() => {
-    const els = SECTIONS.map(s => document.getElementById(s.id)).filter(Boolean)
-    if (!els.length) return
+    const update = () => {
+      const els = SECTIONS.map(s => document.getElementById(s.id)).filter(Boolean)
+      if (!els.length) return
 
-    const obs = new IntersectionObserver(
-      entries => {
-        const visible = entries
-          .filter(e => e.isIntersecting)
-          .sort((a, b) => a.boundingClientRect.top - b.boundingClientRect.top)
-        if (visible.length) setActive(visible[0].target.id)
-      },
-      { rootMargin: '-20% 0px -65% 0px', threshold: 0 },
-    )
-    els.forEach(el => obs.observe(el))
+      const headerH = headerRef.current?.getBoundingClientRect().height ?? 52
+      const atBottom =
+        window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 4
 
-    const onScroll = () => {
-      if (window.scrollY < 120) setActive('')
+      if (atBottom) {
+        setActive(els[els.length - 1].id)
+        return
+      }
+
+      let current = ''
+      for (const el of els) {
+        if (el.getBoundingClientRect().top <= headerH + 24) {
+          current = el.id
+        }
+      }
+      setActive(current)
     }
-    window.addEventListener('scroll', onScroll, { passive: true })
+
+    update()
+    window.addEventListener('scroll', update, { passive: true })
+    window.addEventListener('resize', update, { passive: true })
+    window.addEventListener('hashchange', update)
     return () => {
-      obs.disconnect()
-      window.removeEventListener('scroll', onScroll)
+      window.removeEventListener('scroll', update)
+      window.removeEventListener('resize', update)
+      window.removeEventListener('hashchange', update)
     }
   }, [])
 
   return (
-    <header className={styles.header}>
+    <header ref={headerRef} className={styles.header}>
       <a className={styles.name} href="#top">
         <span className={styles.ps}>~</span>/{name.replace(' ', '.')}
         <span className="cursor" aria-hidden="true" />
