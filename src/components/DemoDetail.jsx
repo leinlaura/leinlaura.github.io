@@ -1,28 +1,30 @@
 import { useEffect } from 'react'
-import { useParams, useNavigate, Link } from 'react-router-dom'
+import { useParams, Link } from 'react-router-dom'
 import { DEMOS } from '../data/demos'
 import styles from './DemoDetail.module.css'
 
 export default function DemoDetail() {
   const { slug }   = useParams()
-  const navigate   = useNavigate()
   const demo       = DEMOS.find(d => d.slug === slug)
 
-  useEffect(() => { window.scrollTo({ top: 0, behavior: 'instant' }) }, [slug])
+  useEffect(() => {
+    window.scrollTo({ top: 0, behavior: 'instant' })
+    document.title = demo ? `${demo.title} — Laura Leinweber` : 'demo not found — Laura Leinweber'
+  }, [slug, demo])
 
   if (!demo) {
     return (
-      <div className={styles.notFound}>
-        <button className={styles.back} onClick={() => navigate('/')}>‹ ~/lab</button>
+      <main className={styles.notFound}>
+        <Link className={styles.back} to="/#lab">‹ ~/lab</Link>
         <p>demo not found.</p>
-      </div>
+      </main>
     )
   }
 
   return (
     <div className={styles.page}>
       <div className={styles.topBar}>
-        <button className={styles.back} onClick={() => navigate('/')}>‹ ~/lab</button>
+        <Link className={styles.back} to="/#lab">‹ ~/lab</Link>
         <span className={styles.title}>{demo.title}</span>
         {demo.project && (
           <Link className={styles.link} to={`/project/${demo.project}`}>write-up →</Link>

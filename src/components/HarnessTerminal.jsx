@@ -32,9 +32,34 @@ function Line({ t, s }) {
 }
 
 export default function HarnessTerminal() {
-  const [shown, setShown]   = useState(0)
+  const [shown, setShown]     = useState(0)
   const [playing, setPlaying] = useState(false)
-  const boxRef = useRef(null)
+  const termRef      = useRef(null)
+  const boxRef       = useRef(null)
+  const autoPlayed   = useRef(false)
+
+  useEffect(() => {
+    const el = termRef.current
+    if (!el) return
+    const reduced = window.matchMedia?.('(prefers-reduced-motion: reduce)').matches
+    const obs = new IntersectionObserver(
+      entries => {
+        if (!autoPlayed.current && entries.some(e => e.isIntersecting)) {
+          autoPlayed.current = true
+          if (reduced) {
+            setShown(SCRIPT.length)
+          } else {
+            setShown(1)
+            setPlaying(true)
+          }
+          obs.disconnect()
+        }
+      },
+      { threshold: 0.35 },
+    )
+    obs.observe(el)
+    return () => obs.disconnect()
+  }, [])
 
   useEffect(() => {
     if (!playing || shown >= SCRIPT.length) return
@@ -50,17 +75,48 @@ export default function HarnessTerminal() {
   const done = shown >= SCRIPT.length
 
   return (
-    <div className={styles.term}>
+    <div className={styles.term} ref={termRef}>
       <div className={styles.termBar}>
         <span className={styles.termTitle}>h: canned session replay</span>
         <div className={styles.controls}>
-          {!done && <button onClick={() => setPlaying(p => !p)}>{playing ? '[ pause ]' : '[ run ]'}</button>}
-          {!done && <button onClick={() => setShown(n => n + 1)} disabled={playing}>[ step ]</button>}
-          {shown > 0 && <button onClick={() => { setPlaying(false); setShown(0) }}>[ reset ]</button>}
+          {!done && (
+            <button
+              type="button"
+              className={!playing ? styles.primaryBtn : undefined}
+              onClick={() => setPlaying(p => !p)}
+            >
+              {playing ? '[ pause ]' : '[ run ]'}
+            </button>
+          )}
+          {!done && (
+            <button type="button" onClick={() => setShown(n => n + 1)} disabled={playing}>
+              [ step ]
+            </button>
+          )}
+          {done && (
+            <button
+              type="button"
+              className={styles.primaryBtn}
+              onClick={() => { setShown(1); setPlaying(true) }}
+            >
+              [ replay ]
+            </button>
+          )}
+          {shown > 0 && (
+            <button type="button" onClick={() => { setPlaying(false); setShown(0) }}>
+              [ reset ]
+            </button>
+          )}
         </div>
       </div>
       <div className={styles.termBody} ref={boxRef}>
-        {shown === 0 && <div className={styles.l}><span className={styles.pCmd}>$ </span><span className={styles.idle}>press [ run ] to replay a session</span><span className="cursor" /></div>}
+        {shown === 0 && (
+          <div className={styles.l}>
+            <span className={styles.pCmd}>$ </span>
+            <span className={styles.idle}>press [ run ] to replay a session</span>
+            <span className="cursor" aria-hidden="true" />
+          </div>
+        )}
         {SCRIPT.slice(0, shown).map((l, i) => <Line key={i} {...l} />)}
       </div>
     </div>
